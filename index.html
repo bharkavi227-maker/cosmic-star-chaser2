@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a2a">
+<title>🚀 Cosmic Star Chaser v6</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gameContainer">
+  <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+  <div id="quickBtns">
+    <button id="quickMute" title="Toggle mute">🔊</button>
+    <button id="quickPause" title="Pause (P)">⏸</button>
+  </div>
+
+  <div id="ui" class="active">
+    <div id="titleScreen">
+      <div class="title">🚀 Cosmic Star Chaser</div>
+      <div class="subtitle" id="factOfDay">Loading fact...</div>
+      <button class="btn" onclick="showNameInput()">Start Adventure</button>
+      <div style="margin-top:12px">
+        <button class="btn sb hidden" id="contBtn" onclick="continueGame()">▶ Continue</button>
+        <button class="btn sb" onclick="openModeMenu()">🎮 Game Modes</button>
+        <button class="btn sb" onclick="openExplore()">🪐 Explore</button>
+        <button class="btn sb" onclick="openAstroChallenge()">🔮 Astro Challenge</button>
+        <button class="btn sb" onclick="openMissions()">🎯 Missions</button>
+        <button class="btn sb" onclick="openHangar()">🛠️Hanger</button>
+        <button class="btn sb" onclick="openProfile()">👤Profile</button>
+        <button class="btn sb" onclick="openEncyclopedia()">📚Space Encyclopedia</button>
+        <button class="btn sb" onclick="openSettings()">⚙️Settings</button>
+        <button class="btn sb" onclick="openProgress()">📊Progress</button>
+        <button class="btn sb" onclick="openTut()">❓Rules</button>
+      </div>
+    </div>
+
+    <div id="nameInput" class="hidden">
+      <div class="title" style="font-size:clamp(20px,3.5vw,30px)">👨‍🚀 Welcome!</div>
+      <div class="age-req">⚠️ You must be 10 or older!</div>
+      <input type="text" id="playerName" class="input-box" placeholder="Your Name" maxlength="20" autocomplete="off">
+      <input type="number" id="playerAge" class="input-box" placeholder="Your Age" min="1" max="99" inputmode="numeric">
+      <div id="ageError" class="error-text"></div>
+      <button class="btn" onclick="startGame()">🚀 Launch!</button>
+    </div>
+  </div>
+
+  <div id="gameOver">
+    <div id="gameOverTitle" class="go-title">💫 Game Over!</div>
+    <div id="winTitle" class="win-title hidden">🏆 YOU WIN! 🏆</div>
+    <div id="finalScore" class="final-score">Score: 0</div>
+    <div id="goStats" style="color:#aaa;font-size:12px;margin-bottom:10px"></div>
+    <button class="btn" id="retryBtn">🔄 Play Again</button>
+    <button class="btn" id="mainMenuBtn" onclick="goToMainMenu()" style="background:linear-gradient(45deg,#6af,#36f);color:#fff">🏠 Menu</button>
+  </div>
+
+  <div id="mobileControls">
+    <div class="dpad">
+      <div class="dpad-empty"></div>
+      <div class="dpad-btn" id="btnUp">▲</div>
+      <div class="dpad-empty"></div>
+      <div class="dpad-btn" id="btnLeft">◀</div>
+      <div class="dpad-btn" id="btnDown">▼</div>
+      <div class="dpad-btn" id="btnRight">▶</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+      <div class="control-btn" id="btnShoot" style="background:rgba(255,100,100,.3)">🔥</div>
+      <div class="control-btn" id="btnFocus" style="background:rgba(100,200,255,.3)">⏱️</div>
+    </div>
+  </div>
+
+  <div id="panel"></div>
+</div>
+
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script src="quiz-data.js"></script>
+<script src="encyclopedia-data.js"></script>
+<script src="game-data.js"></script>
+<script src="storage.js"></script>
+<script src="core.js"></script>
+<script src="menus.js"></script>
+<script src="gameplay.js"></script>
+<script src="screens.js"></script>
+<script src="draw.js"></script>
+<script src="main.js"></script>
+<script src="explorer.js"></script>
+</body>
+</html>
